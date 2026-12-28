@@ -26,7 +26,7 @@ PORT = rf"{NUMBER}(?:\.{NUMBER})*"
 NODE = re.compile(rf"({NUMBER})-({PORT})")
 USB_ID = re.compile(r"[0-9a-fA-F]{4}")
 UUID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}")
-AUTHOR = "Siddid Pandey"
+AUTHOR = "qvost"
 PROJECT = "github.com/qvost/wake-receipt"
 JOURNAL = "Kernel journal filtered to the shared boot and capture window."
 

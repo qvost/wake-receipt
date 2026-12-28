@@ -121,4 +121,4 @@ python3 -B -m unittest discover -s tests -v
 
 The tests use local fixtures, a stub journal and a pseudo-terminal. They never suspend the host.
 
-Printed by [Siddid Pandey](https://github.com/qvost/wake-receipt).
+Printed by [qvost](https://github.com/qvost/wake-receipt).

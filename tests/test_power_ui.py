@@ -20,6 +20,8 @@ if str(ROOT) not in sys.path:
 
 import wake_receipt as wr
 
+BYLINE = "Printed by qvost"
+
 
 class PowerTests(unittest.TestCase):
     def setUp(self):
@@ -134,7 +136,7 @@ class InspectorTests(unittest.TestCase):
                 paper = wr.render(self.reports[0], width, history=self.reports)
                 output = paper.text()
                 self.assertLessEqual(max(map(wr.cells, output.splitlines())), width)
-                self.assertIn(wr.AUTHOR, output)
+                self.assertIn(BYLINE, output)
                 self.assertIn(wr.PROJECT, output)
                 self.assertIn("9,600 mWh", output)
                 self.assertIn("High drain", output)
@@ -245,7 +247,7 @@ class OutputTests(unittest.TestCase):
                     self.assertTrue(text.startswith("# USB wake receipt"))
         self.assertIn("needs a terminal", self.pipe("--demo", "-i", success=False))
         self.assertIn("one output format", self.pipe("--plain", "history", "--json", success=False))
-        self.assertIn(wr.AUTHOR, self.pipe("--help"))
+        self.assertIn(BYLINE, self.pipe("--help"))
         self.assertIn(wr.PROJECT, self.pipe("receipt", "--help"))
         self.assertNotIn(wr.AUTHOR, self.pipe("--plain", "--help"))
 
@@ -298,7 +300,7 @@ class OutputTests(unittest.TestCase):
                 while time.monotonic() < deadline:
                     if select.select([master], [], [], 0.1)[0]:
                         output.extend(os.read(master, 8192))
-                        if keys and b"Siddid Pandey" in output:
+                        if keys and BYLINE.encode() in output:
                             os.write(master, keys)
                             keys = b""
                     elif process.poll() is not None:
@@ -313,7 +315,7 @@ class OutputTests(unittest.TestCase):
     def test_color_is_terminal_only_and_no_color_wins(self):
         colored = self.terminal("--demo")
         self.assertIn("\x1b[1;31mHigh drain", colored)
-        self.assertIn(wr.AUTHOR, colored)
+        self.assertIn(BYLINE, colored)
         self.env["NO_COLOR"] = "1"
         mono = self.terminal("--demo")
         self.assertNotIn("\x1b", mono)

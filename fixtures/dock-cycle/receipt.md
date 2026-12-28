@@ -13,3 +13,8 @@
 | Returned | USB Keyboard | `046d:c31c` | `2.3` | `001:005` | `005:010` | `1-2.3` Disconnect #5<br>`5-2.3` Enumeration started #10 |
 
 - USB events without a unique match: 1.
+
+## Power
+
+- Capture window: <1s
+- Suspend mode: deep

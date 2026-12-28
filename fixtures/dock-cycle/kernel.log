@@ -1,0 +1,14 @@
+[  99.900000] usb 1-2.3: reset full-speed USB device number 5 using xhci_hcd
+[ 100.000000] PM: suspend entry (deep)
+[ 110.100000] usb 1-2.3: USB disconnect, device number 5
+[ 110.200000] usb 1-2.4: USB disconnect, device number 6
+[ 110.300000] usb 1-2: USB disconnect, device number 4
+[ 110.400000] PM: suspend exit
+[ 110.500000] usb 5-2: new high-speed USB device number 8 using xhci_hcd
+[ 110.600000] usb 5-2: New USB device found, idVendor=2109, idProduct=2817, bcdDevice= 1.00
+[ 110.700000] usb 5-2.3: new full-speed USB device number 10 using xhci_hcd
+[ 110.800000] usb 5-2.3: SerialNumber: FIXTURE-JOURNAL-SERIAL
+[ 110.900000] usb 5-2.4: device descriptor read/64, error -71
+[ 111.000000] usb 5-2.4: device not accepting address 11, error -71
+[ 111.100000] usb 5-2-port4: unable to enumerate USB device
+[ 111.200000] usb 5-7: new full-speed USB device number 12 using xhci_hcd
